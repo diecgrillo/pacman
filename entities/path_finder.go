@@ -1,4 +1,4 @@
-package maze_builder
+package entities
 
 import (
 	"math"
@@ -9,11 +9,11 @@ type Node struct {
 	posX, posY int
 }
 
-func pickRandomPosition(maze [numberOfCells][numberOfCells]Element) (int, int) {
+func PickRandomPosition(maze [][]Element) (int, int) {
 	positions := []Node{}
 	for i, row := range maze {
 		for j, element := range row {
-			if !isWall(element) {
+			if !IsWall(element) {
 				positions = append(positions, Node{posX: j, posY: i})
 			}
 		}
@@ -22,7 +22,7 @@ func pickRandomPosition(maze [numberOfCells][numberOfCells]Element) (int, int) {
 	return position.posX, position.posY
 }
 
-func Dijkstra(maze [numberOfCells][numberOfCells]Element, startPosX, startPosY, endPosX, endPosY int) [][]int {
+func Dijkstra(maze [][]Element, startPosX, startPosY, endPosX, endPosY int) [][]int {
 	visitedMap := make(map[Node]bool)
 	unvisitedMap := make(map[Node]int)
 	distMap := make(map[Node]int)
@@ -30,7 +30,7 @@ func Dijkstra(maze [numberOfCells][numberOfCells]Element, startPosX, startPosY, 
 
 	for i, row := range maze {
 		for j, element := range row {
-			if !isWall(element) && (i != startPosY || j != startPosX) {
+			if !IsWall(element) && (i != startPosY || j != startPosX) {
 				unvisitedMap[Node{posX: j, posY: i}] = math.MaxInt32
 				distMap[Node{posX: j, posY: i}] = math.MaxInt32
 			}
@@ -77,23 +77,19 @@ func nextNodeToVisit(distMap map[Node]int, unvisitedMap map[Node]int) Node {
 	return nextNode
 }
 
-func getNeighbors(maze [numberOfCells][numberOfCells]Element, posX, posY int, visitedMap map[Node]bool) []Node {
+func getNeighbors(maze [][]Element, posX, posY int, visitedMap map[Node]bool) []Node {
 	neighbors := []Node{}
-	if _, ok := visitedMap[Node{posX: posX + 1, posY: posY}]; posX+1 < len(maze) && !isWall(maze[posY][posX+1]) && !ok {
+	if _, ok := visitedMap[Node{posX: posX + 1, posY: posY}]; posX+1 < len(maze) && !IsWall(maze[posY][posX+1]) && !ok {
 		neighbors = append(neighbors, Node{posX: posX + 1, posY: posY})
 	}
-	if _, ok := visitedMap[Node{posX: posX - 1, posY: posY}]; posX-1 >= 0 && !isWall(maze[posY][posX-1]) && !ok {
+	if _, ok := visitedMap[Node{posX: posX - 1, posY: posY}]; posX-1 >= 0 && !IsWall(maze[posY][posX-1]) && !ok {
 		neighbors = append(neighbors, Node{posX: posX - 1, posY: posY})
 	}
-	if _, ok := visitedMap[Node{posX: posX, posY: posY + 1}]; posY+1 < len(maze) && !isWall(maze[posY+1][posX]) && !ok {
+	if _, ok := visitedMap[Node{posX: posX, posY: posY + 1}]; posY+1 < len(maze) && !IsWall(maze[posY+1][posX]) && !ok {
 		neighbors = append(neighbors, Node{posX: posX, posY: posY + 1})
 	}
-	if _, ok := visitedMap[Node{posX: posX, posY: posY - 1}]; posY-1 >= 0 && !isWall(maze[posY-1][posX]) && !ok {
+	if _, ok := visitedMap[Node{posX: posX, posY: posY - 1}]; posY-1 >= 0 && !IsWall(maze[posY-1][posX]) && !ok {
 		neighbors = append(neighbors, Node{posX: posX, posY: posY - 1})
 	}
 	return neighbors
-}
-
-func getRandomPosition() (int, int) {
-	return rand.Intn(numberOfCells), rand.Intn(numberOfCells)
 }

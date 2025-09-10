@@ -3,25 +3,25 @@ package maze_builder
 import (
 	"log"
 	"os"
+
+	"grillo.pacman/entities"
 )
 
 type MazeInputByFile struct {
-	maze     [numberOfCells][numberOfCells]Element
-	elements map[Element]LiveElement
+	maze [][]entities.Element
 }
 
-type LiveElement struct {
-	element        Element
-	posX, posY     int
-	direction      Direction
-	previusElement Element
-	speed          float32
-	padding        float32
+func (m *MazeInputByFile) init() {
+	m.maze = make([][]entities.Element, numberOfCells)
+	for i := range m.maze {
+		m.maze[i] = make([]entities.Element, numberOfCells)
+	}
 }
 
-func (m *MazeInputByFile) SelectMaze() ([numberOfCells][numberOfCells]Element, map[Element]LiveElement) {
+func (m *MazeInputByFile) SelectMaze() ([][]entities.Element, map[entities.Element]entities.LiveElement) {
+	m.init()
 	maze, err := os.ReadFile("maze.txt")
-	elements := make(map[Element]LiveElement)
+	elements := make(map[entities.Element]entities.LiveElement)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -36,13 +36,15 @@ func (m *MazeInputByFile) SelectMaze() ([numberOfCells][numberOfCells]Element, m
 		}
 		element := selectElement(char)
 		m.maze[i][j] = element
-		if isLiveElement(element) {
-			elements[element] = LiveElement{
-				element:        element,
-				posX:           j,
-				posY:           i,
-				direction:      Stopped,
-				previusElement: Empty,
+		if entities.IsLiveElement(element) {
+			elements[element] = entities.LiveElement{
+				Element:        element,
+				PosX:           j,
+				PosY:           i,
+				StartPosX:      j,
+				StartPosY:      i,
+				Direction:      entities.Stopped,
+				PreviusElement: entities.Empty,
 			}
 		}
 		j++
@@ -50,47 +52,47 @@ func (m *MazeInputByFile) SelectMaze() ([numberOfCells][numberOfCells]Element, m
 	return m.maze, elements
 }
 
-func selectElement(char byte) Element {
+func selectElement(char byte) entities.Element {
 	switch char {
 	case '|':
-		return VerticalWall
+		return entities.VerticalWall
 	case '_':
-		return HorizontalWall
+		return entities.HorizontalWall
 	case '/':
-		return TopLeftCorner
+		return entities.TopLeftCorner
 	case '\\':
-		return TopRightCorner
+		return entities.TopRightCorner
 	case 'L':
-		return BottomLeftCorner
+		return entities.BottomLeftCorner
 	case '7':
-		return BottomRightCorner
+		return entities.BottomRightCorner
 	case 'T':
-		return TTopWall
+		return entities.TTopWall
 	case 'A':
-		return TBottomWall
+		return entities.TBottomWall
 	case '>':
-		return TLeftWall
+		return entities.TLeftWall
 	case '<':
-		return TRightWall
+		return entities.TRightWall
 	case 'Q':
-		return Square
+		return entities.Square
 	case 'X':
-		return NullWall
+		return entities.NullWall
 	case 'C':
-		return Pacman
+		return entities.PacmanElement
 	case 'G':
-		return GreenGhost
+		return entities.GreenGhost
 	case 'P':
-		return PinkGhost
+		return entities.PinkGhost
 	case 'O':
-		return OrangeGhost
+		return entities.OrangeGhost
 	case 'R':
-		return RedGhost
+		return entities.RedGhost
 	case '-':
-		return Food
+		return entities.Food
 	case '*':
-		return Fruit
+		return entities.Fruit
 	default:
-		return Empty
+		return entities.Empty
 	}
 }

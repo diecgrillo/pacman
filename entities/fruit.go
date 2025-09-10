@@ -1,4 +1,4 @@
-package maze_builder
+package entities
 
 import (
 	"image/color"
@@ -16,8 +16,8 @@ const (
 func DrawFruit(screen *ebiten.Image, i, j int) {
 	vector.DrawFilledCircle(
 		screen,
-		float32(j*wallSize)+ElementPadding,
-		float32(i*wallSize)+ElementPadding,
+		float32(j*ElementSize)+ElementPadding,
+		float32(i*ElementSize)+ElementPadding,
 		fruitSize,
 		fruitColor,
 		false,

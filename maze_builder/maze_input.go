@@ -1,5 +1,7 @@
 package maze_builder
 
+import "grillo.pacman/entities"
+
 type MazeInput interface {
-	SelectMaze() ([numberOfCells][numberOfCells]Element, map[Element]LiveElement)
+	SelectMaze() ([][]entities.Element, map[entities.Element]entities.LiveElement)
 }

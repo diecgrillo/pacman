@@ -1,4 +1,4 @@
-package maze_builder
+package entities
 
 import (
 	"image/color"

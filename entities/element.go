@@ -1,4 +1,4 @@
-package maze_builder
+package entities
 
 type Element int
 
@@ -15,7 +15,7 @@ const (
 	TopLeftCorner
 	BottomRightCorner
 	BottomLeftCorner
-	Pacman
+	PacmanElement
 	GreenGhost
 	PinkGhost
 	RedGhost
@@ -30,14 +30,14 @@ const (
 	ElementPadding = ElementSize / 2
 )
 
-func isLiveElement(element Element) bool {
-	return element == Pacman || isGhost(element)
+func IsLiveElement(element Element) bool {
+	return element == PacmanElement || IsGhost(element)
 }
 
-func isWall(element Element) bool {
+func IsWall(element Element) bool {
 	return element == HorizontalWall || element == VerticalWall || element == TTopWall || element == TBottomWall || element == TLeftWall || element == TRightWall || element == TopRightCorner || element == TopLeftCorner || element == BottomRightCorner || element == BottomLeftCorner || element == Square || element == NullWall
 }
 
-func isGhost(element Element) bool {
+func IsGhost(element Element) bool {
 	return element == GreenGhost || element == PinkGhost || element == RedGhost || element == OrangeGhost
 }

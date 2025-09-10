@@ -1,4 +1,4 @@
-package maze_builder
+package entities
 
 type Direction int
 
